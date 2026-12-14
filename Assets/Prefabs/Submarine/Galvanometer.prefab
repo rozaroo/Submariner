@@ -103,10 +103,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minRotation: -45
   maxRotation: 45
+  smoothSpeed: 10
   trembleThreshold: 0.9
   trembleIntensity: 5
   trembleSpeed: 30
   needleTransform: {fileID: 3461365954697932494}
+  audioWarningThreshold: 0.9
+  audioWarningEvent: Start_Energy_OverloadWarning
+  audioWarningRepeatInterval: 2
 --- !u!1 &5946470681670691156
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,6 +15,13 @@ public class GalvanometerIndicator : MonoBehaviour
     [Header("Indicator Components")]
     [SerializeField] private Transform needleTransform;
 
+    [Header("Critical Stress Audio")]
+    [SerializeField, Range(0f, 1f)] private float audioWarningThreshold = 0.9f;
+    [SerializeField] private string audioWarningEvent;
+    [SerializeField, Min(0.1f)] private float audioWarningRepeatInterval = 2f;
+
+    private float _nextAudioWarningTime;
+
     private float _trembleWeight;
     private float _targetRotationX;
     private float _currentRotationX;
@@ -36,6 +43,17 @@ public class GalvanometerIndicator : MonoBehaviour
         float normalizedValue = Mathf.InverseLerp(originalMin, originalMax, currentValue);
         _targetRotationX = Mathf.Lerp(minRotation, maxRotation, normalizedValue);
         _trembleWeight = Mathf.InverseLerp(trembleThreshold, 1f, normalizedValue);
+        if (normalizedValue < audioWarningThreshold)
+        {
+            _nextAudioWarningTime = 0f;
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(audioWarningEvent) && Time.time >= _nextAudioWarningTime)
+        {
+            SFXManager.PostEvent(audioWarningEvent, gameObject);
+            _nextAudioWarningTime = Time.time + audioWarningRepeatInterval;
+        }
     }
 
     private void Update()
@@ -58,5 +76,6 @@ public class GalvanometerIndicator : MonoBehaviour
     {
         _targetRotationX = minRotation;
         _trembleWeight = 0f;
+        _nextAudioWarningTime = 0f;
     }
 }
