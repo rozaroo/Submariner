@@ -275,7 +275,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 21ceb8a29a2d9141bf9458ff73f9eb44
     GuidInternal: 
-    m_lastTime: -8584061420007412150
+    m_lastTime: -8584043400302540576
     List: []
   - PhysicalPath: Events\Gameplay_SFX.wwu
     PathAndIcons:
@@ -288,7 +288,7 @@ MonoBehaviour:
     ParentPath: Events\Gameplay_SFX
     guid: a7075cb480cc804bbbacef59f1484550
     GuidInternal: 
-    m_lastTime: -8584061405032601171
+    m_lastTime: -8584043400302602473
     List:
     - name: Fuse_Break_SFX
       guid: b066f001ec0a9d43a1664e1b435589fa
@@ -307,6 +307,40 @@ MonoBehaviour:
       maxAttenuation: 3
       maxDuration: 2.272
       minDuration: 2.272
+    - name: Play_Alarm_Electric
+      guid: 939209d8cc1d6a4781132c7a0bd36d4f
+      id: 3219862017
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Gameplay_SFX
+        ObjectType: 12
+        guid: a7075cb480cc804bbbacef59f1484550
+      - ElementName: Play_Alarm_Electric
+        ObjectType: 3
+        guid: 939209d8cc1d6a4781132c7a0bd36d4f
+      Path: Events\Gameplay_SFX\Play_Alarm_Electric
+      maxAttenuation: 3
+      maxDuration: 0.360567
+      minDuration: 0.360567
+    - name: Play_Alarm_Engine
+      guid: dfead6b1e11afd4db53e91f307811af9
+      id: 2170705154
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Gameplay_SFX
+        ObjectType: 12
+        guid: a7075cb480cc804bbbacef59f1484550
+      - ElementName: Play_Alarm_Engine
+        ObjectType: 3
+        guid: dfead6b1e11afd4db53e91f307811af9
+      Path: Events\Gameplay_SFX\Play_Alarm_Engine
+      maxAttenuation: 40
+      maxDuration: -1
+      minDuration: -1
     - name: Play_Metal_Keypad_Random
       guid: 9556acfd933ecb4b806ce56ad7fa9085
       id: 2022048240
@@ -766,6 +800,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 1.201633
       minDuration: 0.548571
+    - name: Stop_Alarm_Electric
+      guid: c386e37884def54b902c2679477dd9ad
+      id: 2330887299
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Gameplay_SFX
+        ObjectType: 12
+        guid: a7075cb480cc804bbbacef59f1484550
+      - ElementName: Stop_Alarm_Electric
+        ObjectType: 3
+        guid: c386e37884def54b902c2679477dd9ad
+      Path: Events\Gameplay_SFX\Stop_Alarm_Electric
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
+    - name: Stop_Alarm_Engine
+      guid: 72a8064cc86c704987febc4bfcf4566d
+      id: 3222547124
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Gameplay_SFX
+        ObjectType: 12
+        guid: a7075cb480cc804bbbacef59f1484550
+      - ElementName: Stop_Alarm_Engine
+        ObjectType: 3
+        guid: 72a8064cc86c704987febc4bfcf4566d
+      Path: Events\Gameplay_SFX\Stop_Alarm_Engine
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
     - name: Stop_BackgroundSubmarineMFX
       guid: 4a677021b45f5f4f8d00fb1db4eff360
       id: 116843463

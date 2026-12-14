@@ -1983,6 +1983,47 @@
 								<ActiveSource Name="freesound_community-air-or-steam-pressure-release-29600" ID="{6AB65B72-91BF-4D08-86A8-5EF62E709261}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Sound Name="Alarm_Engine" ID="{D56D8395-9C8A-4472-A808-EA5E3B17AB74}" ShortID="22495584">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+								<Property Name="Lowpass" Type="int16">
+									<ValueList>
+										<Value>50</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Engine_Attenuation" ID="{A6C01932-ED43-4395-9248-C4F5BBD72692}" WorkUnitID="{FA43832F-6DF7-497E-836D-6C0AC9D9DC7E}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{36E6ACCB-6B56-41DE-9192-C51813DA8B51}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="General_SFX" ID="{7D58A2F4-D121-43DD-BB96-2F34B0A30465}" WorkUnitID="{46C888EB-8B8A-4077-B7F8-7FE70F3AA207}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Alarm_Engine" ID="{C494DF2D-B399-42C3-8D1D-06742B3A2D2A}">
+									<PropertyList>
+										<Property Name="FadeInDuration" Type="Real64" Value="0.436097937871077"/>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.4289487913486"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.700616359202714"/>
+										<Property Name="TrimEnd" Type="Real64" Value="5.52629026187447"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Alarm_Engine.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="242187123"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists/>
+							<ActiveSourceList>
+								<ActiveSource Name="Alarm_Engine" ID="{C494DF2D-B399-42C3-8D1D-06742B3A2D2A}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Energy" ID="{A9EECC82-F097-452E-8BF5-36A8DD949145}" ShortID="864845063">
@@ -2128,6 +2169,32 @@
 							<ObjectLists/>
 							<ActiveSourceList>
 								<ActiveSource Name="341617__pureaudioninja__electricity-ambience-2" ID="{CA3E7CE3-B840-4E11-85D1-DD049AF5A491}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Alarm_Electric" ID="{BF0D7055-1109-4216-9C06-C6433D2337EA}" ShortID="712080168">
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Electric_Attenuation" ID="{E2CE6B7D-D182-4F39-851C-B4A28A3AD701}" WorkUnitID="{FA43832F-6DF7-497E-836D-6C0AC9D9DC7E}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{36E6ACCB-6B56-41DE-9192-C51813DA8B51}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="General_SFX" ID="{7D58A2F4-D121-43DD-BB96-2F34B0A30465}" WorkUnitID="{46C888EB-8B8A-4077-B7F8-7FE70F3AA207}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Alarm_Electric" ID="{88E9B3B0-0868-4F6D-8B23-819D90EE3CB6}">
+									<Language>SFX</Language>
+									<AudioFile>Alarm_Electric.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="167578815"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists/>
+							<ActiveSourceList>
+								<ActiveSource Name="Alarm_Electric" ID="{88E9B3B0-0868-4F6D-8B23-819D90EE3CB6}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

@@ -17,10 +17,22 @@ public class GalvanometerIndicator : MonoBehaviour
 
     [Header("Critical Stress Audio")]
     [SerializeField, Range(0f, 1f)] private float audioWarningThreshold = 0.9f;
+    [Tooltip("Active if below umbral")]
+    [SerializeField] private bool warnWhenBelowThreshold;
     [SerializeField] private string audioWarningEvent;
+    [SerializeField] private string audioWarningStopEvent;
     [SerializeField, Min(0.1f)] private float audioWarningRepeatInterval = 2f;
 
+    [Header("Critical Stress Light")]
+    [Tooltip("Changes color depending of umbral")]
+    [SerializeField] private LightObject warningLight;
+    [SerializeField] private Color warningLightColor = new Color(1f, 0.5f, 0f);
+
     private float _nextAudioWarningTime;
+    private bool _isWarningActive;
+
+    private bool _isLightAlerted;
+    private Color _originalLightColor;
 
     private float _trembleWeight;
     private float _targetRotationX;
@@ -30,6 +42,12 @@ public class GalvanometerIndicator : MonoBehaviour
     {
         _targetRotationX = minRotation;
         _currentRotationX = minRotation;
+    }
+
+    private void OnDisable()
+    {
+        StopWarningAudio();
+        SetLightAlert(false);
     }
 
     public void UpdateIndicator(float currentValue, float originalMin, float originalMax)
@@ -43,9 +61,16 @@ public class GalvanometerIndicator : MonoBehaviour
         float normalizedValue = Mathf.InverseLerp(originalMin, originalMax, currentValue);
         _targetRotationX = Mathf.Lerp(minRotation, maxRotation, normalizedValue);
         _trembleWeight = Mathf.InverseLerp(trembleThreshold, 1f, normalizedValue);
-        if (normalizedValue < audioWarningThreshold)
+
+        bool isCritical = warnWhenBelowThreshold
+            ? normalizedValue <= audioWarningThreshold
+            : normalizedValue >= audioWarningThreshold;
+
+        SetLightAlert(isCritical);
+
+        if (!isCritical)
         {
-            _nextAudioWarningTime = 0f;
+            StopWarningAudio();
             return;
         }
 
@@ -53,7 +78,37 @@ public class GalvanometerIndicator : MonoBehaviour
         {
             SFXManager.PostEvent(audioWarningEvent, gameObject);
             _nextAudioWarningTime = Time.time + audioWarningRepeatInterval;
+            _isWarningActive = true;
         }
+    }
+
+    private void SetLightAlert(bool alert)
+    {
+        if (alert == _isLightAlerted) return;
+        _isLightAlerted = alert;
+
+        if (warningLight == null) return;
+
+        if (alert)
+        {
+            _originalLightColor = warningLight.LightColor;
+            warningLight.SetColor(warningLightColor);
+        }
+        else
+        {
+            warningLight.SetColor(_originalLightColor);
+        }
+    }
+
+    private void StopWarningAudio()
+    {
+        _nextAudioWarningTime = 0f;
+
+        if (!_isWarningActive) return;
+        _isWarningActive = false;
+
+        if (!string.IsNullOrWhiteSpace(audioWarningStopEvent))
+            SFXManager.PostEvent(audioWarningStopEvent, gameObject);
     }
 
     private void Update()
@@ -76,6 +131,7 @@ public class GalvanometerIndicator : MonoBehaviour
     {
         _targetRotationX = minRotation;
         _trembleWeight = 0f;
-        _nextAudioWarningTime = 0f;
+        StopWarningAudio();
+        SetLightAlert(false);
     }
 }

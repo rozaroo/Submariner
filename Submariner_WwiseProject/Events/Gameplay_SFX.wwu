@@ -476,6 +476,56 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Alarm_Electric" ID="{D8099293-1DCC-476A-8113-2C7A0BD36D4F}">
+					<ChildrenList>
+						<Action Name="" ID="{36DA74D6-6063-4A18-B2C7-CAB7C5BD64D1}" ShortID="108961932">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Alarm_Electric" ID="{BF0D7055-1109-4216-9C06-C6433D2337EA}" WorkUnitID="{1EC167BD-CAF1-416E-A0B8-60C56E29F84A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Alarm_Engine" ID="{4C06A872-6CC8-4970-87FE-BC4BFCF4566D}">
+					<ChildrenList>
+						<Action Name="" ID="{AD5A2515-8AB9-442E-8394-22DD38CC4871}" ShortID="53367771">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Alarm_Engine" ID="{D56D8395-9C8A-4472-A808-EA5E3B17AB74}" WorkUnitID="{1EC167BD-CAF1-416E-A0B8-60C56E29F84A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Alarm_Electric" ID="{78E386C3-DE84-4BF5-902C-2679477DD9AD}">
+					<ChildrenList>
+						<Action Name="" ID="{FD096E58-2684-4154-B71C-EC6392716E0B}" ShortID="384143224">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Alarm_Electric" ID="{BF0D7055-1109-4216-9C06-C6433D2337EA}" WorkUnitID="{1EC167BD-CAF1-416E-A0B8-60C56E29F84A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Alarm_Engine" ID="{B1D6EADF-1AE1-4DFD-B53E-91F307811AF9}">
+					<ChildrenList>
+						<Action Name="" ID="{70A0EFB2-64F4-4A63-BDFB-2C071E3C61B2}" ShortID="428216263">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Alarm_Engine" ID="{D56D8395-9C8A-4472-A808-EA5E3B17AB74}" WorkUnitID="{1EC167BD-CAF1-416E-A0B8-60C56E29F84A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

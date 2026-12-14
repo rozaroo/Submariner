@@ -14,6 +14,8 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID FUSE_BREAK_SFX = 1054404358U;
+        static const AkUniqueID PLAY_ALARM_ELECTRIC = 3219862017U;
+        static const AkUniqueID PLAY_ALARM_ENGINE = 2170705154U;
         static const AkUniqueID PLAY_METAL_KEYPAD_RANDOM = 2022048240U;
         static const AkUniqueID START_BACKGROUNDSUBMARINEMFX = 3003027233U;
         static const AkUniqueID START_BLOWTORCHSFX = 1116808773U;
@@ -40,6 +42,8 @@ namespace AK
         static const AkUniqueID START_SUBMARINECOLLISION = 3771492726U;
         static const AkUniqueID START_TENSIONEVENT = 1403223316U;
         static const AkUniqueID START_TUBE_REPAIR_ENGINE = 2692854921U;
+        static const AkUniqueID STOP_ALARM_ELECTRIC = 2330887299U;
+        static const AkUniqueID STOP_ALARM_ENGINE = 3222547124U;
         static const AkUniqueID STOP_BACKGROUNDSUBMARINEMFX = 116843463U;
         static const AkUniqueID STOP_BLOWTORCHSFX = 1982947219U;
         static const AkUniqueID STOP_DRAINAGEPUMPSFX = 860956674U;
