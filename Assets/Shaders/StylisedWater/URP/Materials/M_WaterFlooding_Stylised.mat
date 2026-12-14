@@ -85,6 +85,7 @@ Material:
     - Vector1_E03AB928: 0.05
     - Vector1_E5C51606: 0.71
     - Vector1_F38B44AA: 0.4
+    - _Alpha: 0.45
     - _AlphaClip: 0
     - _Blend: 0
     - _BumpScale: 1
