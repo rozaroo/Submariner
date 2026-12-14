@@ -50,6 +50,7 @@ public class MapUIManager : MonoBehaviour
         GameEventChannel<OnWorldMapElementGenerated>.OnEventRaised += OnWorldElementGenerated;
         GameEventChannel<OnSonarElementsDetection>.OnEventRaised += OnSonarChanged;
         GameEventChannel<OnObstacleDamagedHull>.OnEventRaised += OnObstacleDamagedHull;
+        GameEventChannel<OnWorldElementPhotographed>.OnEventRaised += OnElementPhotographed;
         
         InitializeMapSync();
     }
@@ -62,6 +63,7 @@ public class MapUIManager : MonoBehaviour
         
         GameEventChannel<OnSonarElementsDetection>.OnEventRaised -= OnSonarChanged;
         GameEventChannel<OnObstacleDamagedHull>.OnEventRaised -= OnObstacleDamagedHull;
+        GameEventChannel<OnWorldElementPhotographed>.OnEventRaised -= OnElementPhotographed;
         
         StopMapSync();
     }
@@ -157,6 +159,12 @@ public class MapUIManager : MonoBehaviour
         icon.IconRectTransform.anchoredPosition = WorldPositionConverter.WorldToMap(
             impact.Position, mapRuntimeData.worldMapSize, mapRuntimeData.uiMapSize);
         _obstacleIcons.Add(impact.ObstacleId, icon);
+    }
+    
+    private void OnElementPhotographed(OnWorldElementPhotographed photo)
+    {
+        if (photo.Element == null || photo.Element.mapAsset == null) return;
+        OnWorldElementGenerated(new OnWorldMapElementGenerated(photo.Element));
     }
     
     private void ChangeMapSize()
@@ -302,6 +310,9 @@ public class MapUIManager : MonoBehaviour
 
     private void OnSonarChanged(OnSonarElementsDetection property)
     {
+        // Photographed obstacles stay fixed on the map, so the sonar must not hide them.
+        if (property.WorldElement is WorldMapCollisionElement { IsPhotographed: true }) return;
+
         if (property.WorldElement is IWorldMapUIElement uiElement)
         {
             if (property.SonarRegion == SonarDetectionMode.OuterOnly)

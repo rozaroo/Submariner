@@ -15,6 +15,7 @@ public class PauseMenu : MonoBehaviour
     private InputAction pauseAction;
 
     private bool _isPaused = false;
+    private bool _isResuming;
     private CursorLockMode _previousLockState;
     private bool _previousCursorVisible;
 
@@ -50,6 +51,8 @@ public class PauseMenu : MonoBehaviour
     }
     private void OnPausePerformed(InputAction.CallbackContext context)
     {
+        if (_isResuming) return;
+
         if (_isPaused)
         {
             if (controlsPanel != null && controlsPanel.activeSelf) ShowPausePanel();
@@ -62,29 +65,40 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    private bool IsPlayerInStation()
+    private void Resume()
     {
-        if (playerInput != null && playerInput.currentActionMap != null) return playerInput.currentActionMap.name == "Station";
-        return false;
-    }
+        if (!_isPaused || _isResuming) return;
 
-    public void Resume()
-    {
         pauseCanvas.SetActive(false);
         ShowPausePanel();
         Time.timeScale = 1f;
         _isPaused = false;
-        // Restaurar el Action Map anterior
+
+        StartCoroutine(RestoreInputRoutine());
+    }
+    
+    private System.Collections.IEnumerator RestoreInputRoutine()
+    {
+        _isResuming = true;
+        
+        yield return null;
+        while (pauseAction != null && pauseAction.IsPressed()) yield return null;
+
         if (!string.IsNullOrEmpty(_previousActionMap))
-        {
             playerInput.SwitchCurrentActionMap(_previousActionMap);
-            // Volver a habilitar Pause para la próxima pausa
-            if (pauseAction != null) pauseAction.Enable();
-        }
-        // Restaurar cursor
+        
+        if (pauseAction != null) pauseAction.Enable();
+
         Cursor.lockState = _previousLockState;
         Cursor.visible = _previousCursorVisible;
-        if (_previousLockState == CursorLockMode.Locked) StartCoroutine(ForceCursorLock());
+        if (_previousLockState == CursorLockMode.Locked)
+        {
+            yield return null;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        _isResuming = false;
     }
 
     private System.Collections.IEnumerator ForceCursorLock()
@@ -94,18 +108,15 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = false;
     }
 
-    public void Pause()
+    private void Pause()
     {
         if (playerInput == null) return;
-
-        // Guardar el Action Map actual
+        
         if (playerInput.currentActionMap != null) _previousActionMap = playerInput.currentActionMap.name;
-
-        // Guardar el estado del cursor
+        
         _previousLockState = Cursor.lockState;
         _previousCursorVisible = Cursor.visible;
-
-        // Cambiar al mapa de pausa
+        
         playerInput.SwitchCurrentActionMap("UI");
 
         ShowPausePanel();
@@ -131,13 +142,12 @@ public class PauseMenu : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        Time.timeScale = 1f; // Asegurarse de resetear el tiempo antes de cambiar escena
+        Time.timeScale = 1f;
         SceneTransitionManager.Instance.LoadSceneWithFade("MainMenu");
     }
 
     public void QuitGame()
     {
-        Debug.Log("Saliendo del juego...");
         Application.Quit();
 
 #if UNITY_EDITOR

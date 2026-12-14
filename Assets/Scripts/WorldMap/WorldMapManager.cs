@@ -351,6 +351,11 @@ public class WorldMapManager : MonoBehaviour
         {
             if (pair.Key == null) continue;
             if (!pair.Key.activeSelf) continue;
+
+            // Collision elements only show on the map once photographed.
+            if (pair.Key.TryGetComponent(out WorldMapCollisionElement collision) && !collision.IsPhotographed)
+                continue;
+
             if (pair.Key.TryGetComponent(out IWorldMapUIElement ui))
                 result.Add(ui);
         }

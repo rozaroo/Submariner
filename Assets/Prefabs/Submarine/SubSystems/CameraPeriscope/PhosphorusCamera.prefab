@@ -147,8 +147,16 @@ MonoBehaviour:
   edgeThreshold: 0.1
   verticalClamp: 70
   rotationSmoothness: 8
+  photoDetectionRange: 50
+  photoDetectionMask:
+    serializedVersion: 2
+    m_Bits: 512
+  photoOcclusionMask:
+    serializedVersion: 2
+    m_Bits: 0
   flashFadeInDuration: 0.05
   whiteScreenDuration: 0.15
   exteriorCameraDuration: 2
   finalFadeOutDuration: 0.5
   energyConsumption: 5
+  resetDuration: 0.5

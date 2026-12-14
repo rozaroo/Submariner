@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +18,19 @@ public class PhosphorusCamera : MonoBehaviour
     [SerializeField] private float verticalClamp = 70f;
     [Tooltip("Camera maximum rotation speed for smoothness. Higher Values = Less Inertia.")]
     [SerializeField] private float rotationSmoothness = 8f; 
+    
+    [Header("Photo Detection")]
+    [SerializeField] private float photoDetectionRange = 150f;
+    [Tooltip("Layer for Photographed elements.")]
+    [SerializeField] private LayerMask photoDetectionMask;
+    [Tooltip("Layers that block vision.")]
+    [SerializeField] private LayerMask photoOcclusionMask;
+
+    private readonly Collider[] _photoHits = new Collider[128];
+    private readonly Plane[] _frustumPlanes = new Plane[6];
+    
+    public float PhotoDetectionRange => photoDetectionRange;
+    public Camera ExteriorCamera => exteriorCamera;
     
     private float _currentVelocityX;
     private float _currentVelocityY;
@@ -178,6 +192,7 @@ public class PhosphorusCamera : MonoBehaviour
             yield return null;
         }
         if (flash != null) flash.SetOverlayColor(Color.white, 1f);
+        CapturePhotographedElements(); 
         float whiteScreenTimer = 0f;
         while (whiteScreenTimer < whiteScreenDuration)
         {
@@ -309,6 +324,64 @@ public class PhosphorusCamera : MonoBehaviour
 
     public void BeginPeriscopeControl() => _isPossessingCamera = true;
     public void EndPeriscopeControl() => _isPossessingCamera = false;
+    
+    /// <summary>
+    /// Fills with colliders of visible objects
+    /// </summary>
+    public int GetVisibleElements(List<Collider> results, bool includePhotographed = false)
+    {
+        results.Clear();
+        if (exteriorCamera == null) return 0;
+
+        GeometryUtility.CalculateFrustumPlanes(exteriorCamera, _frustumPlanes);
+        Vector3 cameraPosition = exteriorCamera.transform.position;
+
+        int count = Physics.OverlapSphereNonAlloc(cameraPosition, photoDetectionRange, _photoHits,
+            photoDetectionMask, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider hit = _photoHits[i];
+            if (!hit.TryGetComponent(out WorldMapCollisionElement element)) continue;
+            if (!includePhotographed && element.IsPhotographed) continue;
+            if (!IsColliderVisible(hit, cameraPosition)) continue;
+
+            results.Add(hit);
+        }
+        return results.Count;
+    }
+    
+    private bool IsColliderVisible(Collider hit, Vector3 cameraPosition)
+    {
+        if (!GeometryUtility.TestPlanesAABB(_frustumPlanes, hit.bounds)) return false;
+
+        if (photoOcclusionMask.value != 0
+            && Physics.Linecast(cameraPosition, hit.bounds.center, photoOcclusionMask, QueryTriggerInteraction.Ignore))
+            return false;
+
+        return true;
+    }
+    
+    private void CapturePhotographedElements()
+    {
+        if (exteriorCamera == null) return;
+
+        GeometryUtility.CalculateFrustumPlanes(exteriorCamera, _frustumPlanes);
+        Vector3 cameraPosition = exteriorCamera.transform.position;
+
+        int count = Physics.OverlapSphereNonAlloc(cameraPosition, photoDetectionRange, _photoHits,
+            photoDetectionMask, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider hit = _photoHits[i];
+            if (!hit.TryGetComponent(out WorldMapCollisionElement element) || element.IsPhotographed) continue;
+            if (!IsColliderVisible(hit, cameraPosition)) continue;
+
+            element.MarkAsPhotographed();
+            Log.Info($"[PhosphorusCamera] Photographed: {element.name}");
+        }
+    }
 
     private void StartEnergyConsumption()
     {

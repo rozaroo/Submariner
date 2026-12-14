@@ -118,7 +118,7 @@ Material:
     - _MetallicFactor: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _PixelatingFactor: 0.7
+    - _PixelatingFactor: 0.8
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
