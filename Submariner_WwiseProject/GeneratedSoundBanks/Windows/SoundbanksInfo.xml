@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <SoundBanksInfo Platform="Windows" BasePlatform="Windows" SchemaVersion="12" SoundbankVersion="140">
 	<RootPaths>
-		<ProjectRoot>C:\Users\tomas\Documents\GitHub\Submariner\Submariner_WwiseProject\</ProjectRoot>
-		<SourceFilesRoot>C:\Users\tomas\Documents\GitHub\Submariner\Submariner_WwiseProject\.cache\Windows\</SourceFilesRoot>
-		<SoundBanksRoot>C:\Users\tomas\Documents\GitHub\Submariner\Submariner_WwiseProject\GeneratedSoundBanks\Windows\</SoundBanksRoot>
+		<ProjectRoot>D:\Github\Submariner\Submariner_WwiseProject\</ProjectRoot>
+		<SourceFilesRoot>D:\Github\Submariner\Submariner_WwiseProject\.cache\Windows\</SourceFilesRoot>
+		<SoundBanksRoot>D:\Github\Submariner\Submariner_WwiseProject\GeneratedSoundBanks\Windows\</SoundBanksRoot>
 		<ExternalSourcesInputFile></ExternalSourcesInputFile>
-		<ExternalSourcesOutputRoot>C:\Users\tomas\Documents\GitHub\Submariner\Submariner_WwiseProject\GeneratedSoundBanks\Windows</ExternalSourcesOutputRoot>
+		<ExternalSourcesOutputRoot>D:\Github\Submariner\Submariner_WwiseProject\GeneratedSoundBanks\Windows</ExternalSourcesOutputRoot>
 	</RootPaths>
 	<DialogueEvents/>
 	<StreamedFiles/>
@@ -34,7 +34,7 @@
 				</StateGroup>
 			</StateGroups>
 		</SoundBank>
-		<SoundBank Id="2767847388" Language="SFX" Hash="4265676193">
+		<SoundBank Id="2767847388" Language="SFX" Hash="2164683838">
 			<ObjectPath>\SoundBanks\VoicesOfTides\Menu_SFX</ObjectPath>
 			<ShortName>Menu_SFX</ShortName>
 			<Path>Menu_SFX.bnk</Path>
@@ -80,14 +80,14 @@
 				</File>
 			</IncludedMemoryFiles>
 		</SoundBank>
-		<SoundBank Id="3401228817" Language="SFX" Hash="73115026">
+		<SoundBank Id="3401228817" Language="SFX" Hash="821418593">
 			<ObjectPath>\SoundBanks\VoicesOfTides\GamePlay_SFX</ObjectPath>
 			<ShortName>GamePlay_SFX</ShortName>
 			<Path>GamePlay_SFX.bnk</Path>
 			<IncludedEvents>
 				<Event Id="1054404358" Name="Fuse_Break_SFX" ObjectPath="\Events\Gameplay_SFX\Fuse_Break_SFX" MaxAttenuation="3." DurationType="OneShot" DurationMin="2.272" DurationMax="2.272"/>
 				<Event Id="3219862017" Name="Play_Alarm_Electric" ObjectPath="\Events\Gameplay_SFX\Play_Alarm_Electric" MaxAttenuation="3." DurationType="OneShot" DurationMin="0.360567" DurationMax="0.360567"/>
-				<Event Id="2170705154" Name="Play_Alarm_Engine" ObjectPath="\Events\Gameplay_SFX\Play_Alarm_Engine" MaxAttenuation="40." DurationType="Infinite"/>
+				<Event Id="2170705154" Name="Play_Alarm_Engine" ObjectPath="\Events\Gameplay_SFX\Play_Alarm_Engine" MaxAttenuation="40." DurationType="OneShot" DurationMin="4.825674" DurationMax="4.825674"/>
 				<Event Id="3003027233" Name="Start_BackgroundSubmarineMFX" ObjectPath="\Events\Gameplay_SFX\Start_BackgroundSubmarineMFX" DurationType="Infinite"/>
 				<Event Id="1116808773" Name="Start_BlowtorchSFX" ObjectPath="\Events\Gameplay_SFX\Start_BlowtorchSFX" DurationType="Infinite"/>
 				<Event Id="738466431" Name="Start_ButtonPress" ObjectPath="\Events\Gameplay_SFX\Start_ButtonPress" DurationType="OneShot" DurationMin="0.082455" DurationMax="0.115269"/>
@@ -184,7 +184,7 @@
 				</File>
 				<File Id="242187123" Language="SFX">
 					<ShortName>Alarm_Engine.wav</ShortName>
-					<Path>SFX\Alarm_Engine_404A83DD.wem</Path>
+					<Path>SFX\Alarm_Engine_3550EA45.wem</Path>
 				</File>
 				<File Id="269478501" Language="SFX">
 					<ShortName>490951__nox_sound__footsteps_walk.wav</ShortName>

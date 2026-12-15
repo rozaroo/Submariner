@@ -10,7 +10,7 @@ public class HardModeSettings : MonoBehaviour
 
     [SerializeField] private TMP_Text label;
 
-    private static bool IsUnlocked => PlayerPrefs.GetInt(UnlockKey, 0) == 1;
+    public static bool IsUnlocked => PlayerPrefs.GetInt(UnlockKey, 0) == 1;
     public static bool IsEnabled => IsUnlocked && PlayerPrefs.GetInt(PreferenceKey, 0) != 0;
 
     private void OnEnable()

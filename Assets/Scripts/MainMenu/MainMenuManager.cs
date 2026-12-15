@@ -5,9 +5,10 @@ public class MainMenuManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameObject mainCanvas;
     [SerializeField] private GameObject controlsCanvas;
+    [SerializeField] private GameObject hardModeButton;
 
     private bool isTransitioning = false; 
-
+    
     public void ShowControls() => SetControlsVisible(true);
 
     public void CloseControls() => SetControlsVisible(false);
@@ -19,6 +20,12 @@ public class MainMenuManager : MonoBehaviour
         controlsCanvas.SetActive(visible);
     }
 
+    private void Start()
+    {
+        if (hardModeButton != null)
+            hardModeButton.SetActive(HardModeSettings.IsUnlocked);
+    }
+    
     public void PlayGame()
     {
         if (isTransitioning) 
@@ -29,7 +36,15 @@ public class MainMenuManager : MonoBehaviour
         isTransitioning = true;
 
         StopMusic();
-        SceneTransitionManager.Instance.LoadSceneWithFade("Cinematic");
+        
+        if (HardModeSettings.IsUnlocked && HardModeSettings.IsEnabled)
+        {
+            SceneTransitionManager.Instance.LoadSceneWithFade("InteriorSubmarine");
+        }
+        else
+        {
+            SceneTransitionManager.Instance.LoadSceneWithFade("Cinematic");
+        }
     }
 
     public void BackToMainMenu()

@@ -1985,7 +1985,7 @@
 						</Sound>
 						<Sound Name="Alarm_Engine" ID="{D56D8395-9C8A-4472-A808-EA5E3B17AB74}" ShortID="22495584">
 							<PropertyList>
-								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
 								<Property Name="Lowpass" Type="int16">
 									<ValueList>
 										<Value>50</Value>
@@ -2022,6 +2022,35 @@
 							<ObjectLists/>
 							<ActiveSourceList>
 								<ActiveSource Name="Alarm_Engine" ID="{C494DF2D-B399-42C3-8D1D-06742B3A2D2A}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Engine_Power_Down" ID="{914E8A64-9D3D-499F-A0E0-AE8C380BDA57}" ShortID="363465597">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Engine_Attenuation" ID="{A6C01932-ED43-4395-9248-C4F5BBD72692}" WorkUnitID="{FA43832F-6DF7-497E-836D-6C0AC9D9DC7E}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{36E6ACCB-6B56-41DE-9192-C51813DA8B51}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="General_SFX" ID="{7D58A2F4-D121-43DD-BB96-2F34B0A30465}" WorkUnitID="{46C888EB-8B8A-4077-B7F8-7FE70F3AA207}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="34203__themfish__power_down" ID="{127BDE2A-435E-41F0-A84B-5C767D8FC46E}">
+									<Language>SFX</Language>
+									<AudioFile>34203__themfish__power_down.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="371418136"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists/>
+							<ActiveSourceList>
+								<ActiveSource Name="34203__themfish__power_down" ID="{127BDE2A-435E-41F0-A84B-5C767D8FC46E}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
@@ -2172,6 +2201,9 @@
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="Alarm_Electric" ID="{BF0D7055-1109-4216-9C06-C6433D2337EA}" ShortID="712080168">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="2"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Attenuation">
 									<ObjectRef Name="Electric_Attenuation" ID="{E2CE6B7D-D182-4F39-851C-B4A28A3AD701}" WorkUnitID="{FA43832F-6DF7-497E-836D-6C0AC9D9DC7E}"/>

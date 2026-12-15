@@ -1419,7 +1419,6 @@ Transform:
   - {fileID: 3413901396400816849}
   - {fileID: 7065649093340445049}
   - {fileID: 359104003564633895}
-  - {fileID: 4633910992705930264}
   m_Father: {fileID: 3669376185116699297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6874974848034664527
@@ -2208,6 +2207,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4633910992705930264}
   - {fileID: 5311190459383126679}
   - {fileID: 2488730801206975112}
   - {fileID: 5706163416628487063}
@@ -2531,7 +2531,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5311190459383126679}
+    m_TransformParent: {fileID: 3669376185116699297}
     m_Modifications:
     - target: {fileID: 1126017617177911213, guid: b49a6096a98ac53469556bdedfaecba8, type: 3}
       propertyPath: audioWarningStopEvent
@@ -2555,11 +2555,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2525623724086448936, guid: b49a6096a98ac53469556bdedfaecba8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.308
+      value: -0.307999
       objectReference: {fileID: 0}
     - target: {fileID: 2525623724086448936, guid: b49a6096a98ac53469556bdedfaecba8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.107
+      value: 0.10700035
       objectReference: {fileID: 0}
     - target: {fileID: 2525623724086448936, guid: b49a6096a98ac53469556bdedfaecba8, type: 3}
       propertyPath: m_LocalRotation.w

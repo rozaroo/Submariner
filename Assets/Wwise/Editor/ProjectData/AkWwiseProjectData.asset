@@ -288,7 +288,7 @@ MonoBehaviour:
     ParentPath: Events\Gameplay_SFX
     guid: a7075cb480cc804bbbacef59f1484550
     GuidInternal: 
-    m_lastTime: -8584043400302602473
+    m_lastTime: -8584043163439465163
     List:
     - name: Fuse_Break_SFX
       guid: b066f001ec0a9d43a1664e1b435589fa
@@ -339,8 +339,8 @@ MonoBehaviour:
         guid: dfead6b1e11afd4db53e91f307811af9
       Path: Events\Gameplay_SFX\Play_Alarm_Engine
       maxAttenuation: 40
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 4.825674
+      minDuration: 4.825674
     - name: Play_Metal_Keypad_Random
       guid: 9556acfd933ecb4b806ce56ad7fa9085
       id: 2022048240

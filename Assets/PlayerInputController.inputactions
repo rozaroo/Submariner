@@ -306,17 +306,6 @@
                 },
                 {
                     "name": "",
-                    "id": "09d94912-56b1-4216-9776-1ab23236b4a6",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ExitStation",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "bfd64247-3d6a-47db-b711-15951df2c06c",
                     "path": "<Keyboard>/e",
                     "interactions": "",

@@ -12,6 +12,12 @@ public class PauseMenu : MonoBehaviour
     [Header("Input Settings")]
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private string pauseActionName = "Pause";
+    
+    [Header("Pause Blur")]
+    [SerializeField] private Material pauseBlurMaterial;
+    [SerializeField] private string blurTextureProperty = "Gameplay Camera Texture"; 
+    private RenderTexture _pauseSnapshot;
+    
     private InputAction pauseAction;
 
     private bool _isPaused = false;
@@ -110,19 +116,31 @@ public class PauseMenu : MonoBehaviour
 
     private void Pause()
     {
-        if (playerInput == null) return;
-        
+        if (playerInput == null || _isPaused) return;
+        _isPaused = true;
+        StartCoroutine(PauseRoutine());
+    }
+    
+    private System.Collections.IEnumerator PauseRoutine()
+    {
+        yield return new WaitForEndOfFrame();
+
+        if (_pauseSnapshot == null || _pauseSnapshot.width != Screen.width || _pauseSnapshot.height != Screen.height)
+        {
+            if (_pauseSnapshot != null) _pauseSnapshot.Release();
+            _pauseSnapshot = new RenderTexture(Screen.width, Screen.height, 0);
+        }
+        ScreenCapture.CaptureScreenshotIntoRenderTexture(_pauseSnapshot);
+        pauseBlurMaterial.SetTexture(blurTextureProperty, _pauseSnapshot);
+
         if (playerInput.currentActionMap != null) _previousActionMap = playerInput.currentActionMap.name;
-        
         _previousLockState = Cursor.lockState;
         _previousCursorVisible = Cursor.visible;
-        
-        playerInput.SwitchCurrentActionMap("UI");
 
+        playerInput.SwitchCurrentActionMap("UI");
         ShowPausePanel();
         pauseCanvas.SetActive(true);
         Time.timeScale = 0f;
-        _isPaused = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -146,6 +164,11 @@ public class PauseMenu : MonoBehaviour
         SceneTransitionManager.Instance.LoadSceneWithFade("MainMenu");
     }
 
+    private void OnDestroy()
+    {
+        if (_pauseSnapshot != null) _pauseSnapshot.Release();
+    }
+    
     public void QuitGame()
     {
         Application.Quit();

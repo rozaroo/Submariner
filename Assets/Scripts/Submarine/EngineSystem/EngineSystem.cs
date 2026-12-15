@@ -24,6 +24,11 @@ public class EngineSystem : MonoBehaviour
     [Header("Cooling")]
     [SerializeField] private float coolingAmount = 2f;
     [SerializeField, Range(0f, 100f)] private float repairedTemperature = 50f;
+    
+    [Header("Audio")]
+    [SerializeField] private string engineStartAudioEvent = "Start_Motor_Engine";
+    [SerializeField] private string engineStopAudioEvent = "Stop_Motor_Engine";
+    [SerializeField] private string engineOverheatAudioEvent = "Play_Engine_Overheat_Power_Down";
 
     private EngineState _currentState = EngineState.Off;
     private Coroutine _engineStartingCoroutine;
@@ -85,7 +90,7 @@ public class EngineSystem : MonoBehaviour
 
         _currentState = EngineState.Operative;
         Log.Info("[ENGINE] Status changed -> OPERATIVE");
-        SFXManager.PostEvent("Start_Motor_Engine", gameObject);
+        SFXManager.PostEvent(engineStartAudioEvent, gameObject);
 
         OnEngineStartedEvent?.Invoke();
 
@@ -136,6 +141,7 @@ public class EngineSystem : MonoBehaviour
     public void BreakEngine()
     {
         currentTemperature = maxTemperature;
+        SFXManager.PostEvent(engineOverheatAudioEvent, gameObject);
         _currentState = EngineState.Broken;
         UpdateTemperatureFeedback();
 
@@ -169,7 +175,7 @@ public class EngineSystem : MonoBehaviour
             _engineStartingCoroutine = null;
         }
 
-        SFXManager.PostEvent("Stop_Motor_Engine", gameObject);
+        SFXManager.PostEvent(engineStopAudioEvent, gameObject);
 
         OnEngineStoppedEvent?.Invoke(); // Avisamos que el motor se detuvo
 
@@ -229,7 +235,7 @@ public class EngineSystem : MonoBehaviour
         }
         if (navigationLeverPull != null) navigationLeverPull.SetActive(false);
         GameEventChannel<OnEngineStateChanged>.RaiseEvent(new OnEngineStateChanged { State = EngineState.Off, SpeedMultiplier = 0f });
-        SFXManager.PostEvent("Stop_Motor_Engine", gameObject);
+        SFXManager.PostEvent(engineStopAudioEvent, gameObject);
         Log.Info("[ENGINE] Repair complete. Pull the navigation lever to start the engine.");
     }
 }

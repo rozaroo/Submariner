@@ -8,6 +8,8 @@ public class SceneTransitionManager : MonoBehaviour
     private const float FinalBlinkDuration = 2.4f;
     private const float FinalBlinkHoldDuration = 0.35f;
     private const float BlackFadeStart = 0.83f;
+    
+    
     private static readonly AnimationCurve FinalBlinkCurve = new(
         new Keyframe(0f, 0f),
         new Keyframe(0.34f, 0.28f),
@@ -15,6 +17,7 @@ public class SceneTransitionManager : MonoBehaviour
         new Keyframe(1f, 1f));
 
     public static SceneTransitionManager Instance { get; private set; }
+    public static bool IsTransitioning { get; private set; }
 
     private Image fadeImage;
     private Coroutine fadeRoutine;
@@ -102,6 +105,7 @@ public class SceneTransitionManager : MonoBehaviour
 
     private IEnumerator FadeOutAndLoad(string sceneName, SuffocationEffect suffocationEffect = null)
     {
+        IsTransitioning = true;
         Time.timeScale = 0f;
         fadeImage.gameObject.SetActive(true);
         fadeImage.raycastTarget = true;
@@ -135,6 +139,7 @@ public class SceneTransitionManager : MonoBehaviour
 
     private IEnumerator FadeIn()
     {
+        IsTransitioning = true;
         fadeImage.gameObject.SetActive(true);
         fadeImage.raycastTarget = true;
 
@@ -158,6 +163,7 @@ public class SceneTransitionManager : MonoBehaviour
         fadeImage.gameObject.SetActive(false);
         fadeImage.raycastTarget = false;
 
+        IsTransitioning = false;
         Time.timeScale = 1f;
         fadeRoutine = null;
     }

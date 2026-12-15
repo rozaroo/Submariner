@@ -26,27 +26,25 @@ public class GameManager : MonoBehaviour
     {
         if (_isEnding) return;
         _isEnding = true;
+
+        HardModeSettings.UnlockAfterVictory();
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         SceneTransitionManager transition = SceneTransitionManager.Instance;
         if (transition != null && transition.isActiveAndEnabled)
-        {
             transition.LoadSceneWithFade("Win");
-        }
         else
-        {
             UnityEngine.SceneManagement.SceneManager.LoadScene("Win");
-        }
 
-        HardModeSettings.UnlockAfterVictory();
         Log.Info("[GameManager] Reached Victory. Successful Evacuation.");
         GameEventChannel<OnPlayerInputStateChanged>.RaiseEvent(new OnPlayerInputStateChanged(false));
     }
     
     private void CallMapGeneration()
     {
-        
+        //Temporal
     }
 
     private void OnPlayerDeath(OnDeath ev)

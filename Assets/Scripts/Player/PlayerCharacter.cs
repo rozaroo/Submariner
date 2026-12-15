@@ -66,6 +66,8 @@ public class PlayerCharacter : MonoBehaviour
     public Quaternion DefaultCameraLocalRotation => _defaultCameraLocalRotation;
     public CharacterController CharacterController => _controller;
     
+    private bool InputBlocked => !_canMove || SceneTransitionManager.IsTransitioning;
+    
     private void OnEnable()
     {
         GameEventChannel<OnPlayerInputStateChanged>.OnEventRaised += HandleInputState;
@@ -120,7 +122,11 @@ public class PlayerCharacter : MonoBehaviour
 
     private void Update()
     {
-        if (!_canMove) return;
+        if (InputBlocked)
+        {
+            _isHolding = false;
+            return;
+        }
         _gameplaySm.Update();
         _movementStrategy?.Move(_movementContext);
         if (_isHolding) InventorySystem.UseItemHold();
@@ -253,6 +259,7 @@ public class PlayerCharacter : MonoBehaviour
     private void TryInteract(InputAction.CallbackContext ctx)
     {
         // Refresh range, visibility and feedback at the moment the key is pressed.
+        if (InputBlocked) return;
         if (useSpatialInteraction && _spatialInteraction != null)
             _currentInteractable = _spatialInteraction.ResolveInteraction(this, interactableLayer);
         if (_currentInteractable != null)
@@ -261,12 +268,16 @@ public class PlayerCharacter : MonoBehaviour
         }
     }
 
-    private void TryDropItem(InputAction.CallbackContext ctx) => InventorySystem.DropItem();
+    private void TryDropItem(InputAction.CallbackContext ctx)
+    {
+        if (InputBlocked) return;
+        InventorySystem.DropItem();
+    }
 
     private void OnUseStarted(InputAction.CallbackContext ctx)
     {
         _isHolding = false;
-        if (!_canMove || Time.timeScale == 0f || _gameplaySm.CurrentState is not PlayerGameplayFreeState
+        if (InputBlocked || Time.timeScale == 0f || _gameplaySm.CurrentState is not PlayerGameplayFreeState
             || ctx.control.device is not Mouse mouse || CamController.MainCamera == null)
         {
             return;
@@ -283,6 +294,7 @@ public class PlayerCharacter : MonoBehaviour
 
     private void TryUseItem(InputAction.CallbackContext ctx)
     {
+        if (InputBlocked) return;
         if (ctx.interaction is HoldInteraction)
         {
             _isHolding = true;
