@@ -27,6 +27,7 @@ public class SceneTransitionManager : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
+        IsTransitioning = false;
         if (Instance == null)
         {
             GameObject managerObj = new GameObject("SceneTransitionManager");

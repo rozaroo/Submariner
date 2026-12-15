@@ -23,6 +23,8 @@ public class WalkingMovement : IMovementStrategy
 
     public void Move(MovementContext ctx)
     {
+        if (Time.deltaTime <= 0f) return;
+        
         Vector2 input = ctx.MovementAction.ReadValue<Vector2>();
         _waterSpeedMultiplier = Mathf.MoveTowards(_waterSpeedMultiplier, GetWaterSpeedMultiplier(ctx.CharacterController),
             SpeedAdjustmentRate * Time.deltaTime);

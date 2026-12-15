@@ -9,6 +9,10 @@ public class PlayerGameplayPossessionState : PlayerGameplayState
     private string _previousMapName;
     private CursorLockMode _desiredLockMode;
     private bool _showMouse;
+    
+    public override string ExpectedActionMap => _station.MapName;
+    public override CursorLockMode ExpectedLockMode => _desiredLockMode;
+    public override bool ExpectedCursorVisible => _showMouse;
 
     public string PreviousMapName => _previousMapName;
     internal bool IsReadingBook => _bookToOpen != null && _bookToOpen.IsReadingOrWaiting;

@@ -7,6 +7,10 @@ public class PlayerGameplayUnPossessionState : PlayerGameplayState
     private readonly string _mapToReturn;
 
     private CameraTransition _transition;
+    
+    public override string ExpectedActionMap => _station.MapName;
+    public override CursorLockMode ExpectedLockMode => _station.CursorLockMode;
+    public override bool ExpectedCursorVisible => _station.IsMouseVisible;
 
     public PlayerGameplayUnPossessionState(StateMachine sm, PlayerCharacter player, IPossessable station, string mapToReturn) : base(sm)
     {

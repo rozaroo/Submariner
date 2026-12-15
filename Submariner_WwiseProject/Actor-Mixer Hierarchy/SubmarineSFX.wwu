@@ -2024,7 +2024,7 @@
 								<ActiveSource Name="Alarm_Engine" ID="{C494DF2D-B399-42C3-8D1D-06742B3A2D2A}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Sound Name="Engine_Power_Down" ID="{914E8A64-9D3D-499F-A0E0-AE8C380BDA57}" ShortID="363465597">
+						<Sound Name="Engine_Overheat_Power_Down" ID="{914E8A64-9D3D-499F-A0E0-AE8C380BDA57}" ShortID="363465597">
 							<PropertyList>
 								<Property Name="3DSpatialization" Type="int16" Value="2"/>
 							</PropertyList>

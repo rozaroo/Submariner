@@ -19,18 +19,21 @@ public class PauseMenu : MonoBehaviour
     private RenderTexture _pauseSnapshot;
     
     private InputAction pauseAction;
+    
+    private PlayerCharacter _player;
 
     private bool _isPaused = false;
     private bool _isResuming;
-    private CursorLockMode _previousLockState;
-    private bool _previousCursorVisible;
-
-    private string _previousActionMap;
+    private bool _isPausing;
 
     private void Awake()
     {
         if (playerInput == null) playerInput = FindFirstObjectByType<PlayerInput>();
-        if (playerInput != null) pauseAction = playerInput.actions.FindAction("UI/" + pauseActionName);
+        if (playerInput != null)
+        {
+            pauseAction = playerInput.actions.FindAction("UI/" + pauseActionName);
+            _player = playerInput.GetComponent<PlayerCharacter>();
+        }
     }
 
     private void OnEnable()
@@ -57,7 +60,8 @@ public class PauseMenu : MonoBehaviour
     }
     private void OnPausePerformed(InputAction.CallbackContext context)
     {
-        if (_isResuming) return;
+        if (_isResuming || _isPausing) return;
+        if (SceneTransitionManager.IsTransitioning) return;
 
         if (_isPaused)
         {
@@ -77,27 +81,30 @@ public class PauseMenu : MonoBehaviour
 
         pauseCanvas.SetActive(false);
         ShowPausePanel();
-        Time.timeScale = 1f;
         _isPaused = false;
-
         StartCoroutine(RestoreInputRoutine());
     }
     
     private System.Collections.IEnumerator RestoreInputRoutine()
     {
         _isResuming = true;
-        
+
         yield return null;
         while (pauseAction != null && pauseAction.IsPressed()) yield return null;
 
-        if (!string.IsNullOrEmpty(_previousActionMap))
-            playerInput.SwitchCurrentActionMap(_previousActionMap);
-        
+        PlayerGameplayState state = _player != null ? _player.CurrentGameplayState : null;
+        string map = state != null ? state.ExpectedActionMap : "Player";
+        CursorLockMode lockMode = state != null ? state.ExpectedLockMode : CursorLockMode.Locked;
+        bool cursorVisible = state != null && state.ExpectedCursorVisible;
+
+        playerInput.SwitchCurrentActionMap(map);
         if (pauseAction != null) pauseAction.Enable();
 
-        Cursor.lockState = _previousLockState;
-        Cursor.visible = _previousCursorVisible;
-        if (_previousLockState == CursorLockMode.Locked)
+        Time.timeScale = 1f;
+
+        Cursor.lockState = lockMode;
+        Cursor.visible = cursorVisible;
+        if (lockMode == CursorLockMode.Locked)
         {
             yield return null;
             Cursor.lockState = CursorLockMode.Locked;
@@ -118,6 +125,7 @@ public class PauseMenu : MonoBehaviour
     {
         if (playerInput == null || _isPaused) return;
         _isPaused = true;
+        _isPausing = true;
         StartCoroutine(PauseRoutine());
     }
     
@@ -133,16 +141,13 @@ public class PauseMenu : MonoBehaviour
         ScreenCapture.CaptureScreenshotIntoRenderTexture(_pauseSnapshot);
         pauseBlurMaterial.SetTexture(blurTextureProperty, _pauseSnapshot);
 
-        if (playerInput.currentActionMap != null) _previousActionMap = playerInput.currentActionMap.name;
-        _previousLockState = Cursor.lockState;
-        _previousCursorVisible = Cursor.visible;
-
         playerInput.SwitchCurrentActionMap("UI");
         ShowPausePanel();
         pauseCanvas.SetActive(true);
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        _isPausing = false;
     }
 
     public void ShowControls()

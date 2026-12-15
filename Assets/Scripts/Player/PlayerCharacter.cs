@@ -66,6 +66,8 @@ public class PlayerCharacter : MonoBehaviour
     public Quaternion DefaultCameraLocalRotation => _defaultCameraLocalRotation;
     public CharacterController CharacterController => _controller;
     
+    public PlayerGameplayState CurrentGameplayState => _gameplaySm?.CurrentState as PlayerGameplayState;
+    
     private bool InputBlocked => !_canMove || SceneTransitionManager.IsTransitioning;
     
     private void OnEnable()
@@ -127,6 +129,9 @@ public class PlayerCharacter : MonoBehaviour
             _isHolding = false;
             return;
         }
+        
+        if (Time.timeScale == 0f) return;
+
         _gameplaySm.Update();
         _movementStrategy?.Move(_movementContext);
         if (_isHolding) InventorySystem.UseItemHold();
@@ -173,6 +178,8 @@ public class PlayerCharacter : MonoBehaviour
 
     public void EnableGameplayInputs()
     {
+        DisableGameplayInputs();
+        
         _interactionAction =
             Input.actions[interactionActionName];
 
